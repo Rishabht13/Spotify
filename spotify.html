@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+</head>
+<style>
+    *{
+        box-sizing: border-box;
+         scrollbar-color: rgb(40, 40, 40) #121212;
+    
+    }
+    body{
+        background-color: black;
+         
+    
+    }
+nav{
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+#hlogo{
+    height: 23px;
+
+}
+.home{
+    height: 45px;
+    border-radius: 100px;
+    margin: 3px 20px;
+    background-color: rgb(31, 31, 31);
+    padding: 10px;
+    border: none;
+    display: flex;
+    align-items: center;
+}
+#slogo{
+    height: 23px;
+    margin: 7px;
+
+}
+#splogo{
+    height: 35px;
+    margin: 7px;
+}
+
+.navspan{
+
+    border-radius: 90px;
+    margin-left: 20px;
+    margin: 5px;
+    display: flex;
+    align-items: center;
+    background-color: rgb(31, 31, 31);
+    padding: 4px;
+}
+.navspan input{
+    width: 380px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    background-color: rgb(31, 31, 31);
+    padding: 10px;
+    border-radius: 40px;
+
+}
+.navlinks{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-left: 380px;
+}
+a{
+    color: rgb(171 171 171);
+    text-decoration: none;
+    font-weight: 700;
+    font-family: sans-serif;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.navlinks1{
+     display: flex;
+    gap: 30px;
+    align-items: center;
+
+}
+.log{
+    margin-left: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    font-family: sans-serif;
+    width: 100px;
+    border-radius: 40px;
+    height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+white-space: nowrap;
+}
+    .log:hover{
+        transform: scale(1.1);
+        opacity: 0.9;
+    transition: all 0.2s ease-out;
+    cursor: pointer;
+    }
+    a:hover{
+        color: white;
+        transition: all 0.2s ease-out;
+        cursor: pointer;
+    }
+    .home:hover{
+        transform: scale(1.1);
+        opacity: 0.9;
+    transition: all 0.2s ease-out;
+    cursor: pointer;
+    }
+    .navspan button{
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        
+    }
+    .navspan:hover{
+        background-color: rgb(40, 40, 40);
+        transition: all 0.2s ease-out;
+    }
+    .navspan button:hover{
+        transform: scale(1.1);
+        opacity: 0.9;
+        transition: all 0.2s ease-out;
+    }
+    .navspan input:hover{
+        background-color: rgb(40, 40, 40);
+        transition: all 0.2s ease-out;
+    }
+    .sbox{
+        width: 28vw;
+        height: 100vh;
+        background-color: #121212;
+        margin: 5px;
+        border-radius: 10px;
+        
+    }
+    .snav{
+        height: 50px;
+        display: flex;
+        align-items: center;
+        padding: 30px 20px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: white;
+        font-family: sans-serif;
+        justify-content: space-between;
+        margin: 0 10px;
+    }
+    .sfoot{
+        display: flex;
+        gap: 10px;
+        justify-content: space-around;
+        }
+    .f1{
+        margin-top: 50px;
+        color: rgb(171 171 171);
+    }
+    .f2{
+        margin-top: 20px;
+        color: rgb(171 171 171);
+    }
+    .sfoot a{
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-family: sans-serif;
+        color: rgb(171 171 171);
+        font-weight: 400;
+    }
+    .f3{
+        margin-top: 20px;;
+    }
+    .layout{
+        display: flex;
+        font-family: sans-serif;
+    }
+    .main{
+    background-color: #121212;
+        width: 70vw;
+        border-radius: 10px;
+        color: white;
+        padding: 10px 20px;
+        position: relative;
+        margin: 5px;
+         
+    
+
+    }
+    .card img{
+height: 170px;
+
+    }
+    .card{
+         background-color: rgb(31, 31,31);
+         width: 240px;
+         display: flex;
+         flex-direction: column;
+         padding: 10px;
+         border-radius: 10px;
+         position: relative;
+         cursor: pointer;
+    }
+    .mbox{
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap ;
+        margin: 10px;
+    }
+    .svg{
+        position: absolute;
+        width: 50px;
+        right: 10px;
+        top: 120px;
+        opacity: 0;
+        transition: all 0.4s ease-out;
+cursor: pointer;
+    }
+    .card:hover .svg{
+        top: 60px;
+        opacity: 1;
+        transform: scale(1.1);
+    }
+    .card:hover{
+        background-color: #3e3b3b;
+    
+    }
+    .playbar{
+        width: 67vw;
+        background-color: rgb(27, 110, 41);
+        position: sticky;
+        bottom: 5px;
+        border-radius: 10px;
+    }
+    .playbuttons img{
+        height: 30px;
+    }
+    .playbuttons{
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 10px;
+    }
+    .list li{
+        list-style: none;
+        color: white;
+        border: 2px solid rgb(171 171 171);
+        padding: 10px;
+        width: 23vw;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: sans-serif;
+        border-radius: 10px;
+    }
+    .list ul{
+    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+    overflow: auto;
+        scrollbar-color: rgb(40, 40, 40) #121212;
+    
+
+    }
+    .list li:hover{
+        color: rgb(171 171 171);
+    cursor: pointer;
+    }
+    
+
+</style>
+<body>
+    <nav>
+<img id="splogo" src="slogo.svg" alt="Spotify">
+<button class="home">
+
+    <img id= "hlogo" src="homelogo.svg" alt="">
+</button>
+<span class="navspan ">
+   <button>
+
+       <img id = "slogo" src="searchlogo.svg" alt="">
+   </button>
+    <input type="text" name="song" placeholder="What do you want to play?">
+</span>
+<span class="navlinks ">
+    <a href="">Premium</a>
+    <a href="">Support</a>
+    <a href="">Download</a>
+</span>
+<span style="border: 1px solid white; margin: 30px; height: 35px;">
+</span>
+<span class="navlinks1">
+<a href="">Install App</a>
+<a href="">Sign up</a>
+</span>
+<button class="log">Log in</button>
+</nav>
+<div class="layout">
+
+    <div class="sbox"> 
+        <div class="snav">
+           <h2>
+               Your Library    
+        </h2>
+        </div>
+        <div class="list">
+            <ul class="slist">
+               
+            </ul>
+
+        </div>
+       
+        <div class="sfoot f1">
+            <a href="">Legal</a>
+            <a href="">Privacy Center</a>
+            <a href="">Cookies</a>
+        </div>
+        <div class="sfoot f2">
+            
+            <a href="">About Ads</a>
+            <a href="">Accessibility</a>
+            <a href="">Contact</a>
+        </div>
+        <div class="sfoot f3">
+            <a href="">Safety and Security</a>
+            <a href="">Privacy Policy</a>
+            
+        </div>
+    </div>
+    <div class="main">
+        <h1>Spotify Playlist</h1>
+        <div class="mbox">
+            <div class="card">
+                  <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d0000b2732fc1f0e56f80b5e7cc388b3c.jfif" alt="">
+                <h2>Saiyaara</h2>
+                <p>Tanishk Bagchi,Faheem Abdullah</p>
+            </div>
+            <div class="card">
+                  <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d00001e02ed063a8f10f381a602448822.jfif" alt="">
+                <h2>Zulfaan</h2>
+                <p>SARRB,Starboy X</p>
+            </div>
+            <div class="card">
+                <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d00001e020c86a0ba608bd431ecce6320.jfif" alt="">
+                <h2>Churake</h2>
+                <p>Vilan,Kanika kapoor</p>
+            </div>
+             <div class="card">
+                  <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d00001e024e84dbc51038df1a3b143d90.jfif" alt="">
+                <h2>Jhol-Acoustic</h2>
+                <p>Mannu,Annural Khalid</p>
+            </div>
+             <div class="card">
+                  <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d00001e0223c4b11c41c390cf52d8146c.jfif" alt="">
+                <h2>Rao Sahab Retro</h2>
+                <p>Vikram Sarkar,Daulaputria</p>
+            </div>
+             <div class="card">
+                  <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d00001e0205483f7e4a2a8f330dcc4c68.jfif" alt="">
+                <h2>One Bottle Down</h2>
+                <p>Yo Yo Honey Singh</p>
+            </div>
+             <div class="card">
+                  <img class="svg" src="splay.svg" alt="">
+                <img src="ab67616d00001e0235007bd796b1020b6f1fd816.jfif" alt="">
+                <h2>Magic</h2>
+                <p>Diljit Dosanjh</p>
+            </div>
+
+        </div>
+        <div class="playbar">
+            <div class="playbuttons">
+                <img src="previous.svg" alt="">
+                <img src="play.svg" alt="">
+                <img src="next.svg" alt="">
+            </div>
+
+        </div>
+        
+    </div>
+</div>
+ <script src="spotify.js"></script>   
+</body>
+</html>
